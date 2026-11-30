@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="PWA con geolocalización modular, pre-permiso y plan B manual.">
+  <!-- iOS: permite instalar en pantalla de inicio -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GeoPWA">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <title>GeoPWA · Geolocalización Consciente</title>
+</head>
+<body>
+  <header class="encabezado">
+    <h1>📍 GeoPWA</h1>
+    <p>Geolocalización consciente y reutilizable</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Formulario de ejemplo: el reporte al que se adjunta la ubicación -->
+    <section class="tarjeta">
+      <h2>Reporte técnico</h2>
+      <label for="descripcion">Descripción</label>
+      <input id="descripcion" type="text" placeholder="Ej. Falla en luminaria" value="Reporte de prueba">
+
+      <label class="check">
+        <input id="altaPrecision" type="checkbox" checked>
+        Alta precisión (<code>enableHighAccuracy</code>)
+      </label>
+
+      <button id="btnAdjuntar" class="btn btn-primario" type="button">Adjuntar mi ubicación</button>
+      <p id="estadoPermiso" class="nota"></p>
+    </section>
+
+    <!-- Paso 1: Tarjeta de pre-permiso (oculta por defecto) -->
+    <section id="tarjetaPrePermiso" class="tarjeta tarjeta-info" hidden>
+      <h2>¿Por qué pedimos tu ubicación?</h2>
+      <p>
+        Necesitamos tus coordenadas para <strong>adjuntarlas al reporte técnico</strong>
+        y ubicar la incidencia en el mapa. Solo se leen una vez, cuando tú lo confirmas,
+        y no se rastrea tu movimiento.
+      </p>
+      <p class="nota">A continuación tu navegador te mostrará su propio aviso de permiso.</p>
+      <div class="acciones">
+        <button id="btnConfirmar" class="btn btn-primario" type="button">Compartir mi ubicación</button>
+        <button id="btnAhoraNo" class="btn btn-secundario" type="button">Ahora no, elegir zona</button>
+      </div>
+    </section>
+
+    <!-- Indicador de carga -->
+    <section id="cargando" class="tarjeta" hidden>
+      <p><span class="spinner"></span> <span id="textoCargando">Obteniendo coordenadas...</span></p>
+    </section>
+
+    <!-- Mensajes de error -->
+    <section id="mensajeError" class="tarjeta tarjeta-error" hidden></section>
+
+    <!-- Resultado + indicador de calidad -->
+    <section id="resultado" class="tarjeta" hidden>
+      <h2>Ubicación adjuntada</h2>
+      <span id="etiquetaPrecision" class="badge"></span>
+      <dl class="datos">
+        <dt>Latitud</dt><dd id="resLat"></dd>
+        <dt>Longitud</dt><dd id="resLng"></dd>
+        <dt>Precisión (<code>accuracy</code>)</dt><dd id="resPrecision"></dd>
+        <dt>Fuente</dt><dd id="resFuente"></dd>
+        <dt>Hora de lectura</dt><dd id="resHora"></dd>
+      </dl>
+      <a id="resMapa" class="enlace" href="#" target="_blank" rel="noopener">Ver en OpenStreetMap ↗</a>
+    </section>
+
+    <!-- Plan B: selector manual de zona -->
+    <section id="selectorManual" class="tarjeta tarjeta-planb" hidden>
+      <h2>Plan B: elige tu municipio manualmente</h2>
+      <p id="instruccionesReactivar" class="nota" hidden></p>
+      <label for="zona">Municipio</label>
+      <select id="zona">
+        <option value="">-- Selecciona tu municipio --</option>
+        <option value="18.9242,-99.2216">Cuernavaca, Morelos</option>
+        <option value="18.8820,-99.1773">Jiutepec, Morelos</option>
+        <option value="18.8436,-99.1825">Emiliano Zapata, Morelos</option>
+      </select>
+      <button id="btnUsarZona" class="btn btn-primario" type="button">Usar este municipio</button>
+      <button id="btnReintentar" class="btn btn-secundario" type="button">Reintentar con GPS</button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p id="estadoSW" class="nota"></p>
+  </footer>
+
+  <!-- Orden obligatorio: primero el helper, luego la app -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

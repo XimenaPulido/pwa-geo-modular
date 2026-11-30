@@ -1,0 +1,15 @@
+{
+  "name": "GeoPWA - Geolocalización Consciente",
+  "short_name": "GeoPWA",
+  "description": "PWA con geolocalización modular, pre-permiso y plan B manual.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
